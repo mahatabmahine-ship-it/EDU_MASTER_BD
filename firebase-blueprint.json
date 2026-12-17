@@ -1,0 +1,372 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student academic profile, study targets, and preferences for EduMaster BD.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the student."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Student display name."
+        },
+        "academicTrack": {
+          "type": "string",
+          "enum": ["SSC", "HSC", "ADMISSION", "SKILL"],
+          "description": "Active academic division or track."
+        },
+        "targetExam": {
+          "type": "string",
+          "description": "Target examination or institution milestone."
+        },
+        "dailyGoalMinutes": {
+          "type": "integer",
+          "description": "Daily study goal in minutes."
+        },
+        "streakDays": {
+          "type": "integer",
+          "description": "Consecutive study days."
+        },
+        "totalMinutesStudied": {
+          "type": "integer",
+          "description": "Cumulative minutes logged across lessons and assessments."
+        },
+        "darkThemeMode": {
+          "type": "string",
+          "enum": ["SYSTEM", "LIGHT", "DARK"],
+          "description": "Preferred visual reading surface mode."
+        },
+        "notificationsEnabled": {
+          "type": "boolean",
+          "description": "Whether study schedule reminders are enabled."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "academicTrack",
+        "targetExam",
+        "dailyGoalMinutes",
+        "streakDays",
+        "totalMinutesStudied",
+        "darkThemeMode",
+        "notificationsEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CourseEnrollment": {
+      "title": "CourseEnrollment",
+      "description": "Student enrollment, tuition pass receipt, and chapter completion progress for a course.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID."
+        },
+        "courseId": {
+          "type": "string",
+          "description": "Identifier of the enrolled course."
+        },
+        "courseTitle": {
+          "type": "string",
+          "description": "Denormalized course title."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["FREE_SCHOLARSHIP", "BKASH", "NAGAD", "CARD"],
+          "description": "Payment channel or scholarship pass used for enrollment."
+        },
+        "amountPaidBdt": {
+          "type": "integer",
+          "description": "Tuition paid in Bangladeshi Taka (BDT)."
+        },
+        "receiptCode": {
+          "type": "string",
+          "description": "Generated enrollment receipt code."
+        },
+        "completedLessonIds": {
+          "type": "array",
+          "description": "Bounded list of completed lesson IDs."
+        },
+        "progressPercent": {
+          "type": "integer",
+          "description": "Course completion percentage from 0 to 100."
+        },
+        "enrolledAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of enrollment (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest lesson progress update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "courseId",
+        "courseTitle",
+        "paymentMethod",
+        "amountPaidBdt",
+        "receiptCode",
+        "completedLessonIds",
+        "progressPercent",
+        "enrolledAt",
+        "updatedAt"
+      ]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Personal scholarly margin note authored by a student.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID."
+        },
+        "courseId": {
+          "type": "string",
+          "description": "Associated course identifier."
+        },
+        "courseTitle": {
+          "type": "string",
+          "description": "Associated course title."
+        },
+        "title": {
+          "type": "string",
+          "description": "Note headline."
+        },
+        "body": {
+          "type": "string",
+          "description": "Detailed study note or formula summary."
+        },
+        "tag": {
+          "type": "string",
+          "description": "Short subject or exam tag."
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether the note is pinned to the Study Desk."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when note was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when note was updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "courseId",
+        "courseTitle",
+        "title",
+        "body",
+        "tag",
+        "pinned",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Immutable record of a student assessment attempt.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID."
+        },
+        "courseId": {
+          "type": "string",
+          "description": "Course identifier for the assessment."
+        },
+        "courseTitle": {
+          "type": "string",
+          "description": "Course title."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Percentage score from 0 to 100."
+        },
+        "correctCount": {
+          "type": "integer",
+          "description": "Number of correct responses."
+        },
+        "totalQuestions": {
+          "type": "integer",
+          "description": "Total questions in the assessment."
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "description": "Time spent in seconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when attempt was submitted (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "courseId",
+        "courseTitle",
+        "score",
+        "correctCount",
+        "totalQuestions",
+        "durationSeconds",
+        "createdAt"
+      ]
+    },
+    "CatalogCourse": {
+      "title": "CatalogCourse",
+      "description": "Admin-curated academic course published to the EduMaster BD catalog.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Course title."
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Short curriculum subtitle."
+        },
+        "discipline": {
+          "type": "string",
+          "enum": ["PHYSICS", "MATHEMATICS", "ICT", "BIOLOGY", "HUMANITIES", "ENGLISH"],
+          "description": "Subject discipline."
+        },
+        "track": {
+          "type": "string",
+          "enum": ["SSC", "HSC", "ADMISSION", "SKILL"],
+          "description": "Target academic track."
+        },
+        "instructorName": {
+          "type": "string",
+          "description": "Lead faculty instructor name."
+        },
+        "instructorTitle": {
+          "type": "string",
+          "description": "Instructor academic credential."
+        },
+        "feeBdt": {
+          "type": "integer",
+          "description": "Tuition fee in BDT (0 for free open track)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published", "draft"],
+          "description": "Publication visibility state."
+        },
+        "lessonCount": {
+          "type": "integer",
+          "description": "Number of syllabus modules."
+        },
+        "durationHours": {
+          "type": "integer",
+          "description": "Estimated study hours."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Course syllabus overview."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "UID of the admin curator who created the course."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when course was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when course was updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "title",
+        "subtitle",
+        "discipline",
+        "track",
+        "instructorName",
+        "instructorTitle",
+        "feeBdt",
+        "status",
+        "lessonCount",
+        "durationHours",
+        "summary",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Trusted academic curator / administrator designation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase UID of the administrator."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["CURATOR", "SUPER_ADMIN"],
+          "description": "Administrative role tier."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when role was granted (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student profile and study preferences scoped to userId."
+    },
+    "/users/{userId}/enrollments/{courseId}": {
+      "schema": { "$ref": "#/entities/CourseEnrollment" },
+      "description": "Student course enrollments, payment receipts, and lesson completion state."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "Personal study notes authored by the student."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Immutable assessment history for a student."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/CatalogCourse" },
+      "description": "Published academic courses managed by admins and read by authenticated students."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Administrator registry for curator privileges."
+    }
+  }
+}

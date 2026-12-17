@@ -1,0 +1,6 @@
+{
+  "name": "EduMaster BD",
+  "description": "An editorial academic learning ecosystem for Bangladesh students featuring structured mastery tracks, live study desks, assessments, and progress analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

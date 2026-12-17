@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">EduMaster BD</string>
+    <string name="brand_wordmark">EDU_MASTER</string>
+    <string name="brand_region_stamp">BD</string>
+    <string name="brand_tagline">Bangladesh Academic Learning Ecosystem</string>
+    <string name="auth_headline">Scholarly mastery, built for Bangladesh.</string>
+    <string name="auth_subtitle">Structured SSC, HSC, and University Admission tracks with live study ledgers, mock assessments, and curated faculty folios.</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="nav_folio">Folio</string>
+    <string name="nav_desk">Study Desk</string>
+    <string name="nav_catalog">Catalog</string>
+    <string name="nav_scholar">Scholar</string>
+    <string name="cd_brand_emblem">EduMaster BD Emblem</string>
+    <string name="cd_hero_illustration">Scholarly study hall illustration</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_search">Search courses and topics</string>
+    <string name="cd_add_note">Add study note</string>
+    <string name="cd_admin_studio">Open curator studio</string>
+    <string name="cd_sign_out">Sign out</string>
+    <string name="error_generic_load">Unable to sync your study ledger right now.</string>
+</resources>
